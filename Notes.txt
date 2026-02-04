@@ -1,0 +1,57 @@
+Task :
+
+Build a minimal backend API for managing notes with basic intelligence, not just CRUD.
+
+
+Core Requirements :
+
+Build a REST API with 4 endpoints:
+
+Create a Note:
+POST /notes
+Request body :
+{
+  "title": "Meeting Notes",
+  "content": "Discussed hiring plan and deadlines"
+}
+
+Rules
+	•	title is required
+	•	content is required
+	•	Trim extra spaces
+	•	Reject empty strings ("   ")
+
+
+Get All Notes :
+
+GET /notes
+Return
+	•	List of notes
+	•	Sorted by most recently      updated first
+
+
+Update a Note :
+
+PUT /notes/:id
+
+PUT /notes/:id
+
+Rules
+	•	Partial updates allowed
+	•	If update does NOT change anything → return a meaningful response
+	•	Update updated_at
+
+
+Search Notes :
+
+GET /notes/search?q=meeting
+
+Rules
+	•	Search in both title and content
+	•	Case-insensitive
+	•	Ignore extra spaces
+	•	"Meet" should match "meeting"
+	•	If query is empty → return error
+
+
+Add a rate limit: max 5 note creations per minute
